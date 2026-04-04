@@ -1,0 +1,379 @@
+// --- PROJECTS CAROUSEL (HIGH-IMPACT with MacBook Mockup & Tilt) ---
+
+$hoverEasing: cubic-bezier(0.23, 1, 0.32, 1);
+$returnEasing: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+
+/* =========================================================================
+   Projects Section Constraints
+   ========================================================================= */
+
+#projects {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  /* Remove overflow: hidden to prevent snapping/height bugs */
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.projects-content {
+  width: 100% !important;
+  max-width: 1200px !important;
+  padding: 10px 15px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.carousel-inner {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+  width: 400% !important;
+  height: 100%;
+  align-items: stretch;
+  /* Stretch so each item fills the full carousel height */
+}
+
+.carousel-item {
+  flex: 0 0 25% !important;
+  min-width: 25% !important;
+  width: 25% !important;
+  padding: 16px 20px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1500px;
+}
+
+/* MacBook Mockup Container */
+.macbook-wrapper {
+  position: relative;
+  width: 70%;
+  max-width: 900px;
+  min-width: 320px;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+  opacity: 0.4;
+  transform: scale(0.85);
+  /* Slightly smaller when inactive */
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  z-index: 1;
+}
+
+.active-item .macbook-wrapper {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.macbook-frame {
+  position: relative;
+  /* Brushed aluminum gradient — brighter on edges, darker in center like a real lid */
+  background: linear-gradient(175deg, #2e2e2e 0%, #1a1a1a 55%, #262626 100%);
+  border-radius: 20px 20px 0 0;
+  padding: 25px 15px 30px 15px;
+  /* Top bezel, sides, bottom bezel */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    /* Top inner highlight (lid edge) */
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+    /* Bottom inner shadow */
+    inset 1px 0 0 rgba(255, 255, 255, 0.05),
+    /* Left inner edge */
+    inset -1px 0 0 rgba(0, 0, 0, 0.25);
+  /* Right inner edge */
+  border: 1.5px solid #3c3c3c;
+  border-bottom: none;
+  overflow: hidden;
+
+  /* Horizontal shine across the lid top — simulates aluminum reflection */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.28) 40%, rgba(255, 255, 255, 0.28) 60%, transparent);
+    pointer-events: none;
+  }
+
+  /* Camera dot — centered above screen */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    /* Dark lens with subtle highlight */
+    background: radial-gradient(circle at 35% 30%, #303030, #050505 70%);
+    box-shadow:
+      0 0 0 1.5px #2a2a2a,
+      /* Outer ring */
+      inset 0 1px 1px rgba(255, 255, 255, 0.18),
+      /* Lens glint */
+      0 0 5px rgba(0, 210, 110, 0.18);
+    /* Faint green glow — active camera indicator */
+  }
+}
+
+.macbook-bottom {
+  height: 28px;
+  /* Realistic aluminum base — the hinge/body bar */
+  background: linear-gradient(
+    to bottom,
+    #4a4a4a 0%,
+    /* Hinge dark stripe */
+    #6e6e6e 8%,
+    #c8c8c8 20%,
+    #e8e8e8 50%,
+    #d0d0d0 80%,
+    #b0b0b0 100%
+  );
+  border-radius: 0 0 18px 18px;
+  position: relative;
+  width: 106%;
+  /* Wider than screen to simulate the real body extending past the lid */
+  left: -3%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    /* Top shine */
+    inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+  /* Bottom inner shadow */
+
+  /* Hinge line — thin dark strip at the very top of the base */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, #2a2a2a 0%, #404040 20%, #484848 50%, #404040 80%, #2a2a2a 100%);
+    border-radius: 0;
+  }
+
+  /* Vent / slot indent at the top center */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 5px;
+    background: linear-gradient(to bottom, #999, #b8b8b8);
+    border-radius: 0 0 4px 4px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Focused scale effect for active item */
+.item-image {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background-size: cover;
+  background-position: top;
+  border-radius: 4px;
+  position: relative;
+  background-color: #000;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 2px #080808,
+    /* Bezel border */
+    inset 0 0 20px rgba(0, 0, 0, 0.6),
+    /* Depth shadow */
+    0 0 18px rgba(0, 0, 0, 0.4);
+  /* Screen ambient glow */
+
+  /* Glass glare — diagonal highlight simulating screen reflection */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.03) 30%,
+      transparent 55%,
+      rgba(0, 0, 0, 0.04) 100%
+    );
+    pointer-events: none;
+    z-index: 5;
+    border-radius: 4px;
+  }
+}
+
+/* Hover Overlay for Project Links - Inside the Macbook Screen */
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  transition: opacity 0.4s ease;
+  z-index: 20;
+  backdrop-filter: blur(4px);
+
+  .icon-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 28px;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+
+    &:hover {
+      background: #fff;
+      color: var(--text-main);
+      transform: translateY(0px) scale(1.15);
+    }
+
+    img,
+    svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+  }
+}
+
+/* Fix hover state for overlay to ensure visibility */
+.macbook-wrapper:hover .project-overlay,
+.macbook-frame:hover .project-overlay,
+.project-overlay:hover {
+  opacity: 1;
+
+  .icon-btn {
+    transform: translateY(0);
+
+    &:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+  }
+}
+
+/* Project title label below the macbook */
+.item-info {
+  margin-top: 8px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+
+  h3 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  /* Hide everything except the title */
+  p, .tech-tags {
+    display: none;
+  }
+}
+
+.active-item .item-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carousel-prev,
+.carousel-next {
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  backdrop-filter: blur(5px);
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+
+  &:hover:not(:disabled) {
+    background: rgba(var(--accent-rgb, 0, 194, 255), 0.8);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  span {
+    font-size: 40px;
+  }
+}
+
+.carousel-prev {
+  left: 20px;
+}
+
+.carousel-next {
+  right: 20px;
+}
+
+@media (max-width: 768px) {
+  .macbook-wrapper {
+    max-width: 95%;
+    margin-bottom: 180px;
+    /* Space for tags */
+  }
+
+  .macbook-frame {
+    padding: 10px 6px 15px;
+    /* smaller bezels on mobile */
+    border-radius: 12px 12px 0 0;
+  }
+
+  .item-info {
+    width: 95%;
+    padding: 20px;
+    bottom: 0px;
+  }
+
+  .carousel-prev,
+  .carousel-next {
+    top: 25%;
+  }
+}

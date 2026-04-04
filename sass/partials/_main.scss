@@ -1,0 +1,182 @@
+/* --- CONTENEDOR PRINCIPAL (LAYOUT) --- */
+
+/* --- ASIGNACIÓN DE ÁREAS --- 
+.main-content { grid-area: main; }
+.sidebar { grid-area: sidebar; }
+.main-footer { grid-area: footer; }
+*/
+
+/* Usamos CSS Grid, es ideal para este tipo de layout 
+.portfolio-container {
+    display: grid;
+    grid-template-columns: 3fr 0.8fr;  //Columna principal 3 partes, sidebar 1 parte 
+    grid-template-rows: 1fr;  //Fila principal auto-ajustable 
+    grid-template-areas:
+        "main sidebar";  //Saque el footer 
+    min-height: 100vh;
+
+}
+*/
+
+
+/* --- SECCIÓN PRINCIPAL (CONTENIDO IZQUIERDO) --- */
+
+.portfolio-container {
+  display: flex;
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  transition: background-color 0.5s ease-in-out;
+}
+
+.main-content {
+  margin-right: 240px;
+  padding: 0px;
+  width: calc(100% - 240px)
+}
+
+.greeting {
+  display: inline-block;
+  font-size: 2.5rem;
+  min-height: 3.3rem;
+  /* ajustá según tamaño máximo esperado */
+  position: relative;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 1;
+  transform: translateY(0);
+
+  &.fade-out {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  max-width: 800px;
+  text-align: justify;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.profile-picture {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background-color: transparent;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  animation: float 6s ease-in-out infinite;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    background: conic-gradient(from 0deg, transparent 40%, var(--accent) 50%, transparent 60%);
+    border-radius: 50%;
+    animation: spin 4s linear infinite;
+    z-index: -2;
+    filter: blur(4px);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background-color: var(--bg-main);
+    border-radius: 50%;
+    z-index: -1;
+    transition: background-color 0.5s ease-in-out;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.profile-text {
+  color: var(--text-secondary);
+}
+
+.profile-text h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: var(--text-main);
+}
+
+.profile-text p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+
+  .main-content {
+    width: 100%;
+    margin-right: 0;
+    /* --- ¡AQUÍ ESTÁ LA CORRECCIÓN! --- */
+
+    /* Quitamos el padding de abajo que era para la barra inferior */
+    /* padding-bottom: 90px; */
+
+    /* Y añadimos un padding arriba para dejar espacio a la barra superior */
+    padding-top: 85px;
+    /* (65px de la barra + 20px de espacio para que respire) */
+  }
+
+  .profile-section {
+    flex-direction: column;
+    text-align: justify;
+    gap: 30px;
+  }
+
+  .profile-picture {
+    width: 200px;
+    height: 200px;
+  }
+
+  .greeting,
+  .profile-text h1 {
+    display: block;
+    /* 1. Hacemos que ocupe todo el ancho */
+    text-align: center;
+    /* 2. Ahora sí centramos el texto en ese espacio */
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+  }
+
+  .profile-text p {
+    font-size: 1rem;
+  }
+}

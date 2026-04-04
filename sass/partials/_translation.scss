@@ -1,0 +1,117 @@
+.language-switch {
+    display: flex;
+    justify-content: center;
+}
+
+.switch-input {
+    display: none;
+}
+
+.switch-label {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    user-select: none;
+    display: inline-block;
+    /* Color base para el separador '|', usando tu variable */
+    color: var(--accent); 
+}
+
+/* --- APARIENCIA POR DEFECTO (IDIOMA INACTIVO) --- */
+.switch-label span {
+    transition: all 0.3s ease;
+    /* Color celeste por defecto, usando tu variable */
+    color: var(--accent); 
+    text-shadow: none; /* Sin glow por defecto */
+}
+
+
+/* --- APARIENCIA DEL IDIOMA SELECCIONADO (CON GLOW) --- */
+
+/* Página en ESPAÑOL: "ES" se ilumina */
+.switch-input:not(:checked) + .switch-label .lang-es {
+    /* Color blanco-grisáceo, usando tu variable */
+    color: var(--text-nav); 
+    /* Glow suave que coincide con el color --text-nav (#F5F5F5) */
+    text-shadow: 0 0 8px rgba(245, 245, 245, 0.8); 
+    cursor: default;
+}
+
+/* Página en INGLÉS: "EN" se ilumina */
+.switch-input:checked + .switch-label .lang-en {
+    color: var(--text-nav);
+    text-shadow: 0 0 8px rgba(245, 245, 245, 0.8);
+    cursor: default;
+}
+
+
+/* --- EFECTO HOVER (PREVISUALIZACIÓN CON GLOW) --- */
+
+/* Hover sobre "EN" en la página en español */
+.switch-input:not(:checked) + .switch-label .lang-en:hover {
+    color: var(--text-nav);
+    text-shadow: 0 0 8px rgba(245, 245, 245, 0.8);
+}
+
+/* Hover sobre "ES" en la página en inglés */
+.switch-input:checked + .switch-label .lang-es:hover {
+    color: var(--text-nav);
+    text-shadow: 0 0 8px rgba(245, 245, 245, 0.8);
+}
+
+
+/* --- EFECTO CLICK --- */
+.switch-label:active {
+    transform: scale(0.95);
+}
+
+/* --- ESTILOS RESPONSIVE PARA MÓVILES --- */
+@media (max-width: 768px) {
+
+  .language-switch {
+    display: flex;
+    position: fixed;
+    top: 4.3rem;
+    left: 0;
+    z-index: 2000;
+    transform: scale(0.75);
+  }
+
+  .toggle-container {
+      display: block;
+      position: fixed;
+      top: 4rem;
+      right: 0;
+      z-index: 2000;
+      transform: scale(0.75);
+  }
+  
+  /* --- SECCIÓN 2: ¡AQUÍ ESTÁ EL NUEVO CÓDIGO! --- */
+  /* Cambiamos el color del idioma seleccionado a un gris sutil en móviles */
+
+.switch-label {
+    font-size: 1.1rem;
+}
+
+
+  /* Para "ES" en la página en español (móvil) */
+  .switch-input:not(:checked) + .switch-label .lang-es {
+      color: black; /* Un gris neutro y visible */
+      text-shadow: none; /* ¡Quitamos el efecto de brillo! */
+      
+  }
+
+  /* Para "EN" en la página en inglés (móvil) */
+  .switch-input:checked + .switch-label .lang-en {
+      color: black; /* Mismo color gris */
+      text-shadow: none; /* ¡Quitamos el efecto de brillo! */
+  }
+
+  /* También ajustamos el hover para que sea consistente */
+  .switch-input:not(:checked) + .switch-label .lang-en:hover,
+  .switch-input:checked + .switch-label .lang-es:hover {
+      color: #9E9E9E; /* Al pasar el mouse, previsualiza el gris */
+      text-shadow: none;
+  }
+}

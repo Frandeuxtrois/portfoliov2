@@ -1,0 +1,126 @@
+.full-page-section {
+    min-height: 100vh;
+    /* Para que cada una ocupe la pantalla */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 60px;
+    /* Un buen espaciado interno */
+    box-sizing: border-box;
+    scroll-snap-align: start;
+    position: relative; // For pseudo-elements
+
+    >* {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+.full-page-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--text-main);
+    text-align: center;
+}
+
+.full-page-section h3 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--text-nav);
+}
+
+#home {
+    overflow: hidden;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(#888 1.2px, transparent 1.2px);
+        background-size: 8px 8px;
+        /* High density dots */
+        opacity: 0.35;
+        -webkit-mask-image: url('../images/world-map.svg');
+        -webkit-mask-size: 80% auto;
+        -webkit-mask-position: center center;
+        -webkit-mask-repeat: no-repeat;
+        mask-image: url('../images/world-map.svg');
+        mask-size: 80% auto;
+        mask-position: center center;
+        mask-repeat: no-repeat;
+        z-index: 0;
+        pointer-events: none;
+        transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.6s ease;
+    }
+
+    &:hover::before {
+        transform: scale(1.04) translateY(-10px);
+        opacity: 0.5;
+    }
+}
+
+
+#about {
+    min-height: 100vh;
+    background-color: var(--color-dark-gray);
+    color: white;
+    transition: background-color 0.5s ease-in-out;
+}
+
+#projects {
+    height: 100vh;
+    min-height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#tools {
+    min-height: 100vh;
+    background-color: var(--color-dark-gray);
+    color: white;
+    transition: background-color 0.5s ease-in-out;
+}
+
+#contact {
+    min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+
+    .full-page-section {
+        /*
+     * 1. CAMBIO CLAVE PARA MÓVIL: Le quitamos la altura de pantalla
+     *    completa para que el scroll sea natural y fluido.
+    */
+        min-height: auto;
+
+        /*
+     * 2. BUENA PRÁCTICA: Anulamos el alineamiento de snap para que el CSS
+     *    sea consistente con el comportamiento que queremos en móvil.
+    */
+        scroll-snap-align: none;
+
+        /*
+     * 3. Mantenemos el ajuste de padding para una mejor visualización.
+    */
+        padding: 60px 20px;
+    }
+
+    /* Podés agregar esto en cualquier lugar de tu CSS */
+
+    .projects-content h2 {
+        text-align: center;
+    }
+
+    /*
+   * 4. Mantenemos los ajustes de tipografía para móvil.
+  */
+
+}
